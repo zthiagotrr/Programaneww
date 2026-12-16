@@ -1,0 +1,38 @@
+========================================
+  UPLOAD MANUAL PARA GITHUB
+========================================
+
+✅ ZIP CRIADO: correcoes-elevapay.zip
+
+PASSOS:
+
+1. Va em: https://github.com/zthiagotrr/Programaneww
+
+2. Se o repositorio estiver VAZIO:
+   - Clique em "uploading an existing file"
+   - Arraste o arquivo "correcoes-elevapay.zip" OU todos os arquivos da pasta
+   - Escreva a mensagem: "fix: Corrigido ElevaPay"
+   - Clique em "Commit changes"
+
+3. Se ja tiver arquivos:
+   - Clique em "Add file" > "Upload files"
+   - Arraste TODOS os arquivos desta pasta (nao precisa do ZIP, pode arrastar tudo)
+   - Escreva: "fix: Corrigido ElevaPay - aceita customer_name/email/cpf"
+   - Clique em "Commit changes"
+
+========================================
+ARQUIVOS PRINCIPAIS QUE FORAM CORRIGIDOS:
+========================================
+
+✅ api/pix.js
+✅ functions/pix-elevapay.js  
+✅ functions/pix.js
+✅ CORRECAO-ELEVAPAY.md
+
+========================================
+
+DEPOIS DO UPLOAD:
+- O Netlify/Vercel vai fazer deploy automatico
+- Teste o funil: CPF + nome + email → Deve gerar PIX! 🎉
+
+========================================

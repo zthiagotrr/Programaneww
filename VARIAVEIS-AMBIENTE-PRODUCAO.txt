@@ -1,0 +1,179 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║            📋 VARIÁVEIS DE AMBIENTE PARA PRODUÇÃO 📋                ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+🔑 COPIE E COLE NO NETLIFY (ou outra plataforma)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+📌 OBRIGATÓRIAS (ElevaPay):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Nome: ELEVAPAY_CLIENT_ID
+Valor: thiagopereiradeoliveira_17962707040001739
+
+Nome: ELEVAPAY_TOKEN
+Valor: ev_0aG1SyaW2iGzlnTlm4ppwqo3EbFosUyOp3wW4KfuY3PaXGF4Qmu5AXXS5gp5Aafp
+
+Nome: ELEVAPAY_WEBHOOK_URL
+Valor: https://SEU-SITE.netlify.app/webhook/elevapay
+⚠️ IMPORTANTE: Substitua SEU-SITE pelo nome real do seu site!
+
+
+📌 OPCIONAIS (Supabase - para histórico):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Nome: SUPABASE_URL
+Valor: (cole aqui sua URL do Supabase, se tiver)
+
+Nome: SUPABASE_KEY
+Valor: (cole aqui sua chave do Supabase, se tiver)
+
+
+📌 ALTERNATIVAS (Outros Gateways - opcional):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Nome: BSPAY_CLIENT_ID
+Valor: (se quiser usar BSPAY também)
+
+Nome: BSPAY_CLIENT_SECRET
+Valor: (se quiser usar BSPAY também)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+🎯 FORMATO PARA NETLIFY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vá em: Site settings → Environment variables
+2. Clique em "Add a variable"
+3. Cole o Nome
+4. Cole o Valor
+5. Clique em "Save"
+6. Repita para cada variável
+
+
+🎯 FORMATO PARA VERCEL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vá em: Settings → Environment Variables
+2. Adicione uma por uma
+3. Selecione "Production" e "Preview"
+4. Save
+
+
+🎯 FORMATO PARA RAILWAY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vá na aba "Variables"
+2. Clique em "+ New Variable"
+3. Adicione cada uma
+4. Deploy automático
+
+
+🎯 FORMATO PARA RENDER:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vá em "Environment"
+2. Adicione as variáveis
+3. Save changes
+4. Manual deploy ou auto
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+📋 CHECKLIST DE CONFIGURAÇÃO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Configurações Mínimas (Sistema funciona):
+[ ] ELEVAPAY_CLIENT_ID
+[ ] ELEVAPAY_TOKEN
+[ ] ELEVAPAY_WEBHOOK_URL (com URL real do site)
+
+✅ Configurações Recomendadas (Histórico de transações):
+[ ] SUPABASE_URL
+[ ] SUPABASE_KEY
+
+✅ Após Configurar:
+[ ] Fazer redeploy (Clear cache and deploy)
+[ ] Testar /api/test-elevapay
+[ ] Criar PIX de teste
+[ ] Verificar se funciona
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+⚠️ IMPORTANTE - WEBHOOK URL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A URL do webhook DEVE ser a URL REAL do seu site em produção!
+
+❌ ERRADO:
+   http://localhost:3000/webhook/elevapay
+   https://SEU-SITE.netlify.app/webhook/elevapay (literal)
+
+✅ CERTO:
+   https://cnh-sistema-123abc.netlify.app/webhook/elevapay
+   https://seu-dominio.com.br/webhook/elevapay
+
+Como saber a URL correta:
+1. Faça o primeiro deploy
+2. Netlify te dá uma URL (ex: https://amazing-site-abc123.netlify.app)
+3. Adicione /webhook/elevapay no final
+4. Use essa URL completa na variável
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+🧪 COMO TESTAR SE ESTÁ FUNCIONANDO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Acesse: https://seu-site.netlify.app/api/test-elevapay
+
+2. Deve retornar:
+   {
+     "success": true,
+     "message": "✅ Conexão com ElevaPay estabelecida...",
+     "api_status": "online",
+     ...
+   }
+
+3. Se der erro:
+   - Verifique se as variáveis estão corretas
+   - Verifique se fez redeploy após adicionar variáveis
+   - Veja os logs das functions no Netlify
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+💡 DICAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ✅ Sempre use HTTPS para webhook
+2. ✅ Não compartilhe suas credenciais
+3. ✅ Teste localmente antes de deploy
+4. ✅ Faça backup das variáveis
+5. ✅ Use Supabase para ter histórico
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+📞 Precisa de ajuda?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Leia: DEPLOY-NETLIFY-PASSO-A-PASSO.md
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Data: ${new Date().toLocaleString('pt-BR')}
+Status: ✅ Pronto para copiar e colar

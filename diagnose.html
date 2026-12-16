@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico - Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .status {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        .label {
+            font-weight: bold;
+            color: #495057;
+        }
+        .value {
+            color: #28a745;
+        }
+        .error {
+            color: #dc3545;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        #console {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        .log-line {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #667eea;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Diagnóstico do Sistema</h1>
+        
+        <div class="status">
+            <div class="status-item">
+                <span class="label">Status do Servidor:</span>
+                <span class="value" id="server-status">Verificando...</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Assets Carregados:</span>
+                <span class="value" id="assets-status">Verificando...</span>
+            </div>
+            <div class="status-item">
+                <span class="label">JavaScript:</span>
+                <span class="value" id="js-status">Verificando...</span>
+            </div>
+            <div class="status-item">
+                <span class="label">CSS:</span>
+                <span class="value" id="css-status">Verificando...</span>
+            </div>
+            <div class="status-item">
+                <span class="label">APIs:</span>
+                <span class="value" id="api-status">Verificando...</span>
+            </div>
+        </div>
+
+        <button onclick="runTests()">▶️ Executar Testes</button>
+        <button onclick="location.href='/'">🏠 Ir para Página Principal</button>
+
+        <div id="console"></div>
+    </div>
+
+    <script>
+        const console_div = document.getElementById('console');
+        
+        function log(message, type = 'info') {
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            const timestamp = new Date().toLocaleTimeString();
+            line.innerHTML = `[${timestamp}] ${message}`;
+            if (type === 'error') line.style.borderLeftColor = '#dc3545';
+            if (type === 'success') line.style.borderLeftColor = '#28a745';
+            console_div.appendChild(line);
+            console_div.scrollTop = console_div.scrollHeight;
+        }
+
+        async function checkServer() {
+            try {
+                const response = await fetch('/');
+                if (response.ok) {
+                    document.getElementById('server-status').textContent = '✅ Online';
+                    log('Servidor está online', 'success');
+                    return true;
+                }
+            } catch (error) {
+                document.getElementById('server-status').textContent = '❌ Offline';
+                document.getElementById('server-status').className = 'error';
+                log('Erro ao conectar com servidor: ' + error.message, 'error');
+                return false;
+            }
+        }
+
+        async function checkAssets() {
+            const assets = [
+                '/assets/index-f8rMPGcv.js',
+                '/assets/index-Nk5hQ9Fp.css',
+                '/assets/fa5-all.min.css'
+            ];
+
+            let loaded = 0;
+            for (const asset of assets) {
+                try {
+                    const response = await fetch(asset, { method: 'HEAD' });
+                    if (response.ok) {
+                        loaded++;
+                        log(`✅ Asset encontrado: ${asset}`, 'success');
+                    } else {
+                        log(`❌ Asset não encontrado: ${asset}`, 'error');
+                    }
+                } catch (error) {
+                    log(`❌ Erro ao carregar ${asset}: ${error.message}`, 'error');
+                }
+            }
+
+            const status = `${loaded}/${assets.length} carregados`;
+            document.getElementById('assets-status').textContent = status;
+            if (loaded === assets.length) {
+                document.getElementById('assets-status').className = 'value';
+            } else {
+                document.getElementById('assets-status').className = 'error';
+            }
+        }
+
+        async function checkAPIs() {
+            try {
+                log('Testando endpoint de API...');
+                const response = await fetch('/api/test-bspay');
+                const data = await response.json();
+                
+                if (data.success || response.ok) {
+                    document.getElementById('api-status').textContent = '✅ Funcionando';
+                    log('API respondendo corretamente', 'success');
+                } else {
+                    document.getElementById('api-status').textContent = '⚠️ Com problemas';
+                    log('API respondeu mas com problemas: ' + JSON.stringify(data), 'error');
+                }
+            } catch (error) {
+                document.getElementById('api-status').textContent = '❌ Erro';
+                document.getElementById('api-status').className = 'error';
+                log('Erro ao testar API: ' + error.message, 'error');
+            }
+        }
+
+        function checkJS() {
+            try {
+                // Verifica se há erros no console
+                const errors = window.performance.getEntriesByType('resource').filter(r => 
+                    r.name.includes('.js') && r.transferSize === 0
+                );
+                
+                if (errors.length === 0) {
+                    document.getElementById('js-status').textContent = '✅ OK';
+                    log('JavaScript carregado corretamente', 'success');
+                } else {
+                    document.getElementById('js-status').textContent = '⚠️ Problemas';
+                    document.getElementById('js-status').className = 'error';
+                    log(`${errors.length} arquivos JS não carregados`, 'error');
+                }
+            } catch (error) {
+                log('Erro ao verificar JS: ' + error.message, 'error');
+            }
+        }
+
+        function checkCSS() {
+            try {
+                const styles = document.styleSheets;
+                if (styles.length > 0) {
+                    document.getElementById('css-status').textContent = `✅ ${styles.length} arquivos`;
+                    log(`${styles.length} arquivos CSS carregados`, 'success');
+                } else {
+                    document.getElementById('css-status').textContent = '❌ Nenhum carregado';
+                    document.getElementById('css-status').className = 'error';
+                    log('Nenhum arquivo CSS encontrado', 'error');
+                }
+            } catch (error) {
+                log('Erro ao verificar CSS: ' + error.message, 'error');
+            }
+        }
+
+        async function runTests() {
+            console_div.innerHTML = '';
+            log('🚀 Iniciando diagnóstico completo...');
+            
+            await checkServer();
+            await new Promise(r => setTimeout(r, 500));
+            
+            await checkAssets();
+            await new Promise(r => setTimeout(r, 500));
+            
+            checkJS();
+            await new Promise(r => setTimeout(r, 500));
+            
+            checkCSS();
+            await new Promise(r => setTimeout(r, 500));
+            
+            await checkAPIs();
+            
+            log('✅ Diagnóstico completo!', 'success');
+        }
+
+        // Auto-run on load
+        window.onload = () => {
+            setTimeout(runTests, 500);
+        };
+    </script>
+</body>
+</html>
